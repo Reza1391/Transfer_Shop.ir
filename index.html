@@ -538,6 +538,16 @@
       font-size: 13px;
     }
     footer .pixel { font-size: 11px; color: #e63b3b; display: block; margin-bottom: 10px; text-shadow: 0 0 10px #b10f1a; }
+    footer .dev-credit {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #8a7a72;
+      letter-spacing: 0.5px;
+    }
+    footer .dev-credit span {
+      color: #e63b3b;
+      font-weight: 700;
+    }
 
     /* ===== REVEAL ===== */
     .reveal {
@@ -559,8 +569,6 @@
     .product-card.reveal:nth-child(8) { transition-delay: .4s; }
     .product-card.reveal:nth-child(9) { transition-delay: .45s; }
     .product-card.reveal:nth-child(10) { transition-delay: .5s; }
-    .product-card.reveal:nth-child(11) { transition-delay: .55s; }
-    .product-card.reveal:nth-child(12) { transition-delay: .6s; }
 
     .ip-box .value {
       animation: glowPulse 2.8s infinite alternate;
@@ -595,9 +603,7 @@
   <div class="logo">
     <!-- ===== LOGO CIRCLE ===== -->
     <div class="logo-circle" id="logoCircle">
-      <!-- Fallback icon (shown if image fails) -->
       <i class="fas fa-store-alt fallback-icon"></i>
-      <!-- Real logo image (hidden by default, shown when loaded) -->
       <img src="https://cdn.imgurl.ir/uploads/p11288_b53ede1a-41eb-4bf2-88b3-a69f09923b11.jpg" alt="لوگو" id="logoImg" style="display:none;" onerror="this.style.display='none'; document.querySelector('.logo-circle .fallback-icon').style.display='block';">
     </div>
     <div class="logo-text">
@@ -607,15 +613,15 @@
   </div>
   <nav>
     <a href="#products">محصولات</a>
-    <a href="https://rubika.ir/@Prhamparham" target="_blank" rel="noopener">روبیکا</a>
+    <a href="https://rubika.ir/joinc/FCFABJAD0VGNRGQGCLBLYXTBPJZAHEYL" target="_blank" rel="noopener">روبیکا</a>
   </nav>
 </header>
 
 <!-- ===== HERO ===== -->
 <section class="hero">
-  <p class="eyebrow pixel">🎯 خرید کیپ · اکانت · فونیکس</p>
+  <p class="eyebrow pixel">🎯 خرید کیپ · اکانت</p>
   <h1>TRANSFER <span>SHOP</span></h1>
-  <p class="tagline">فروشگاه تخصصی ماینکرفت — کیپ‌های نایاب، اکانت‌های اورجینال و کلاینت فونیکس با بهترین قیمت‌ها</p>
+  <p class="tagline">فروشگاه تخصصی ماینکرفت — کیپ‌های نایاب و اکانت‌های اورجینال با بهترین قیمت‌ها</p>
 
   <div class="ip-box">
     <span class="label">🛒</span>
@@ -625,8 +631,8 @@
 
   <div class="cta-row">
     <a href="#products" class="btn-primary">مشاهده محصولات</a>
-    <a href="https://rubika.ir/@Prhamparham" target="_blank" rel="noopener" class="btn-secondary">ورود به روبیکا</a>
-    <a href="https://rubika.ir/@Prhamparham" target="_blank" rel="noopener" class="rubika-btn">
+    <a href="https://rubika.ir/joinc/FCFABJAD0VGNRGQGCLBLYXTBPJZAHEYL" target="_blank" rel="noopener" class="btn-secondary">ورود به روبیکا</a>
+    <a href="https://rubika.ir/joinc/FCFABJAD0VGNRGQGCLBLYXTBPJZAHEYL" target="_blank" rel="noopener" class="rubika-btn">
       <i class="fab fa-telegram-plane"></i> کانال روبیکا
     </a>
   </div>
@@ -642,7 +648,7 @@
   <div class="section-inner">
     <div class="section-head reveal">
       <p class="eyebrow">🎮 لیست محصولات</p>
-      <h2>کیپ‌ها · اکانت ماینکرافت · فونیکس</h2>
+      <h2>کیپ‌ها · اکانت ماینکرافت</h2>
       <p>همه محصولات با توضیحات کامل و قیمت شفاف — برای خرید کلیک کن و وارد روبیکا شو</p>
     </div>
 
@@ -720,64 +726,13 @@
       </div>
 
       <!-- ===== اکانت ماینکرافت ===== -->
-      <div class="product-card reveal" onclick="openPaymentModal('اکانت پریمیوم', '۲۵۰ تومان')">
+      <div class="product-card reveal" onclick="openPaymentModal('اکانت پریمیوم', '۹۰۰ هزار تومان')">
         <div class="product-badge">اکانت</div>
         <div class="product-title"><i class="fas fa-user-astronaut"></i> اکانت پریمیوم</div>
         <div class="product-desc">اکانت اورجینال ماینکرافت با قابلیت تغییر نام و دسترسی کامل</div>
         <div class="product-meta">
-          <span class="product-price">۲۵۰ تومان</span>
-          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('اکانت پریمیوم', '۲۵۰ تومان')"><i class="fas fa-shopping-cart"></i> خرید</button>
-        </div>
-      </div>
-
-      <div class="product-card reveal" onclick="openPaymentModal('اکانت ماین‌رافت', '۱۸۰ تومان')">
-        <div class="product-badge">اکانت</div>
-        <div class="product-title"><i class="fas fa-user-ninja"></i> اکانت ماین‌رافت</div>
-        <div class="product-desc">اکانت با اسکین نینجا و موجودی کامل، مناسب برای ماجراجویی</div>
-        <div class="product-meta">
-          <span class="product-price">۱۸۰ تومان</span>
-          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('اکانت ماین‌رافت', '۱۸۰ تومان')"><i class="fas fa-shopping-cart"></i> خرید</button>
-        </div>
-      </div>
-
-      <div class="product-card reveal" onclick="openPaymentModal('اکانت ماین‌رافت', '۲۲۰ تومان')">
-        <div class="product-badge">اکانت</div>
-        <div class="product-title"><i class="fas fa-dragon"></i> اکانت ماین‌رافت</div>
-        <div class="product-desc">اکانت با آیتم‌های نایاب و اژدها، برای کاربران حرفه‌ای</div>
-        <div class="product-meta">
-          <span class="product-price">۲۲۰ تومان</span>
-          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('اکانت ماین‌رافت', '۲۲۰ تومان')"><i class="fas fa-shopping-cart"></i> خرید</button>
-        </div>
-      </div>
-
-      <!-- ===== اکانت فونیکس ===== -->
-      <div class="product-card reveal" onclick="openPaymentModal('فونیکس کلاینت', '۳۱۰ تومان')">
-        <div class="product-badge">فونیکس</div>
-        <div class="product-title"><i class="fas fa-fighter-jet"></i> فونیکس کلاینت</div>
-        <div class="product-desc">کلاینت اختصاصی فونیکس با سرعت بالا و امکانات ویژه</div>
-        <div class="product-meta">
-          <span class="product-price">۳۱۰ تومان</span>
-          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('فونیکس کلاینت', '۳۱۰ تومان')"><i class="fas fa-shopping-cart"></i> خرید</button>
-        </div>
-      </div>
-
-      <div class="product-card reveal" onclick="openPaymentModal('فونیکس وای‌پی', '۴۵۰ تومان')">
-        <div class="product-badge">فونیکس</div>
-        <div class="product-title"><i class="fas fa-crown"></i> فونیکس وای‌پی</div>
-        <div class="product-desc">نسخه ویژه فونیکس با دسترسی به سرورهای اختصاصی و پشتیبانی VIP</div>
-        <div class="product-meta">
-          <span class="product-price">۴۵۰ تومان</span>
-          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('فونیکس وای‌پی', '۴۵۰ تومان')"><i class="fas fa-shopping-cart"></i> خرید</button>
-        </div>
-      </div>
-
-      <div class="product-card reveal" onclick="openPaymentModal('فونیکس + ماین', '۵۴۰ تومان')">
-        <div class="product-badge">فونیکس</div>
-        <div class="product-title"><i class="fas fa-star"></i> فونیکس + ماین</div>
-        <div class="product-desc">بسته ترکیبی شامل اکانت فونیکس و ماینکرافت، با تخفیف ویژه</div>
-        <div class="product-meta">
-          <span class="product-price">۵۴۰ تومان</span>
-          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('فونیکس + ماین', '۵۴۰ تومان')"><i class="fas fa-shopping-cart"></i> خرید</button>
+          <span class="product-price">۹۰۰ هزار تومان</span>
+          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('اکانت پریمیوم', '۹۰۰ هزار تومان')"><i class="fas fa-shopping-cart"></i> خرید</button>
         </div>
       </div>
 
@@ -813,7 +768,7 @@
     </div>
 
     <div style="text-align:center; margin-top:40px;">
-      <a href="https://rubika.ir/@Prhamparham" target="_blank" rel="noopener" class="btn-primary" style="display:inline-flex; align-items:center; gap:10px;">
+      <a href="https://rubika.ir/joinc/FCFABJAD0VGNRGQGCLBLYXTBPJZAHEYL" target="_blank" rel="noopener" class="btn-primary" style="display:inline-flex; align-items:center; gap:10px;">
         <i class="fab fa-telegram-plane"></i> ورود به روبیکا
       </a>
     </div>
@@ -845,7 +800,7 @@
       بعد از واریز، رسید رو برای <strong>@Prhamparham</strong> در روبیکا بفرست.
     </div>
 
-    <a href="https://rubika.ir/@Prhamparham" target="_blank" rel="noopener" class="btn-rubika-pay">
+    <a href="https://rubika.ir/joinc/FCFABJAD0VGNRGQGCLBLYXTBPJZAHEYL" target="_blank" rel="noopener" class="btn-rubika-pay">
       <i class="fab fa-telegram-plane"></i> ارسال رسید در روبیکا
     </a>
   </div>
@@ -854,11 +809,14 @@
 <!-- ===== FOOTER ===== -->
 <footer>
   <span class="pixel">🔥 TRANSFER SHOP</span>
-  فروشگاه تخصصی ماینکرفت — کیپ‌ها · اکانت‌ها · فونیکس
+  فروشگاه تخصصی ماینکرفت — کیپ‌ها · اکانت‌ها
   <br><br>
-  <a href="https://rubika.ir/@Prhamparham" target="_blank" rel="noopener" style="color:#e63b3b; text-decoration:none; font-weight:700; text-shadow:0 0 10px #b10f1a;">
+  <a href="https://rubika.ir/joinc/FCFABJAD0VGNRGQGCLBLYXTBPJZAHEYL" target="_blank" rel="noopener" style="color:#e63b3b; text-decoration:none; font-weight:700; text-shadow:0 0 10px #b10f1a;">
     <i class="fab fa-telegram-plane"></i> @Prhamparham
   </a>
+  <div class="dev-credit">
+    توسعه داده شده توسط <span>Its_Pizza</span> و <span>Pishi_Khatar</span>
+  </div>
 </footer>
 
 <!-- ===== SCRIPT ===== -->
@@ -871,7 +829,6 @@
     this.style.display = 'block';
     fallbackIcon.style.display = 'none';
   };
-  // If image is already cached and loaded
   if (logoImg.complete && logoImg.naturalWidth > 0) {
     logoImg.style.display = 'block';
     fallbackIcon.style.display = 'none';
