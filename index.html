@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transfer Shop | فروشگاه ماینکرفت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ===== RESET & ROOT (تم قرمز و مشکی) ===== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #0b0404;
+      color: #f0e6e0;
+      font-family: 'Vazirmatn', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .pixel { font-family: 'Press Start 2P', monospace; }
+
+    /* ===== EMBERS (ذرات آتشین) ===== */
+    #embers {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .ember {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ff3b1f, #b10f1a 70%, transparent 90%);
+      opacity: .8;
+      animation: rise linear infinite;
+      box-shadow: 0 0 12px #ff3b1f;
+    }
+    @keyframes rise {
+      0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0.2; }
+      10% { opacity: 1; transform: scale(1.2); }
+      100% { transform: translateY(-110vh) translateX(var(--drift)) scale(0.4); opacity: 0; }
+    }
+    .noise-line {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.25) 0px, rgba(0,0,0,0.25) 2px, transparent 2px, transparent 6px);
+      opacity: .2;
+    }
+    section { position: relative; z-index: 2; }
+
+    /* ===== HEADER ===== */
+    header {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 6vw;
+      background: linear-gradient(180deg, #0b0404 70%, transparent);
+      backdrop-filter: blur(4px);
+      border-bottom: 1px solid rgba(200, 30, 30, 0.25);
+    }
+    header .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    /* ===== LOGO CIRCLE ===== */
+    .logo-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #b10f1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(200, 20, 20, 0.4);
+      border: 2px solid rgba(255, 60, 30, 0.3);
+      flex-shrink: 0;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .logo-circle:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 35px #ff3b1f;
+    }
+    .logo-circle img {
+      width: 80%;
+      height: 80%;
+      object-fit: contain;
+      border-radius: 50%;
+      display: block;
+    }
+    /* Fallback if image fails */
+    .logo-circle .fallback-icon {
+      color: #fff;
+      font-size: 24px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+    header .logo .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    header .logo .logo-text .pixel {
+      font-size: 14px;
+      color: #e63b3b;
+      letter-spacing: 1px;
+      text-shadow: 0 0 8px #b10f1a;
+    }
+    header .logo .logo-text .sub {
+      font-size: 9px;
+      color: #b8a8a0;
+      letter-spacing: 1px;
+    }
+    nav a {
+      color: #b8a8a0;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      margin-inline-start: 28px;
+      transition: color .2s, text-shadow .2s;
+    }
+    nav a:hover { color: #ff4d2a; text-shadow: 0 0 12px #ff2a0a; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 6vw 80px;
+      background:
+        radial-gradient(ellipse 60% 45% at 50% 20%, rgba(180, 10, 20, 0.6), transparent 65%),
+        radial-gradient(ellipse 70% 40% at 50% 100%, rgba(255, 60, 20, 0.15), transparent 70%),
+        #0b0404;
+    }
+    .hero .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #e63b3b;
+      margin-bottom: 22px;
+      text-shadow: 0 0 14px #b10f1a;
+    }
+    .hero h1 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(38px, 9vw, 84px);
+      line-height: 1.15;
+      color: #f0e6e0;
+      text-shadow: 0 0 24px rgba(255, 50, 20, 0.7), 0 0 60px rgba(180, 10, 20, 0.5);
+      letter-spacing: 2px;
+    }
+    .hero h1 span { color: #ff4d2a; }
+    .hero p.tagline {
+      margin-top: 22px;
+      font-size: clamp(16px,2.4vw,20px);
+      font-weight: 600;
+      color: #c0b0a8;
+      max-width: 620px;
+    }
+    .ip-box {
+      margin-top: 42px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #150808;
+      border: 1px solid rgba(200, 40, 40, 0.4);
+      border-radius: 14px;
+      padding: 14px 20px;
+      box-shadow: 0 0 40px rgba(180, 10, 20, 0.3);
+    }
+    .ip-box .label { font-size: 12px; color: #b8a8a0; }
+    .ip-box .value {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 15px;
+      color: #e63b3b;
+      direction: ltr;
+    }
+    .ip-box button {
+      background: #b10f1a;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-family: 'Vazirmatn';
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform .15s, background .2s, box-shadow .2s;
+      box-shadow: 0 0 16px rgba(200, 20, 20, 0.3);
+    }
+    .ip-box button:hover { background: #ff3b1f; transform: scale(1.04); box-shadow: 0 0 28px #ff3b1f; }
+    .hero .cta-row {
+      display: flex;
+      gap: 14px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #b10f1a, #ff3b1f);
+      color: #fff;
+      border: none;
+      padding: 14px 30px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 28px rgba(180, 10, 20, 0.5);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 40px rgba(255, 50, 20, 0.6); }
+    .btn-secondary {
+      background: transparent;
+      color: #f0e6e0;
+      border: 1px solid rgba(200, 40, 40, 0.5);
+      padding: 14px 30px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color .2s, color .2s, box-shadow .2s;
+    }
+    .btn-secondary:hover { border-color: #ff3b1f; color: #ff3b1f; box-shadow: 0 0 24px rgba(255, 30, 10, 0.2); }
+    .rubika-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(200, 30, 30, 0.1);
+      border: 1px solid rgba(200, 40, 40, 0.4);
+      color: #e63b3b;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      transition: transform .2s, border-color .2s, background .2s, box-shadow .2s;
+    }
+    .rubika-btn:hover { transform: translateY(-3px); border-color: #ff3b1f; background: rgba(200, 30, 30, 0.2); box-shadow: 0 0 30px rgba(255, 40, 10, 0.2); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 26px;
+      font-size: 11px;
+      color: #b8a8a0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: bob 2.4s ease-in-out infinite;
+    }
+    .scroll-hint .bar { width: 1px; height: 26px; background: linear-gradient(#ff3b1f, transparent); }
+    @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(10px); } }
+
+    /* ===== SECTION ===== */
+    .section-inner { max-width: 1100px; margin: 0 auto; padding: 110px 6vw; }
+    .section-head { text-align: center; margin-bottom: 56px; }
+    .section-head .eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #e63b3b;
+      margin-bottom: 14px;
+      text-shadow: 0 0 10px #b10f1a;
+    }
+    .section-head h2 {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 900;
+      color: #f0e6e0;
+    }
+    .section-head p { margin-top: 12px; color: #b8a8a0; font-size: 15px; }
+
+    /* ===== PRODUCT GRID ===== */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1.2rem;
+    }
+    .product-card {
+      background: #140808;
+      border: 1px solid rgba(200, 40, 40, 0.3);
+      border-radius: 16px;
+      padding: 1.4rem 1.2rem;
+      transition: transform .3s ease, border-color .3s, box-shadow .3s, background .3s;
+      cursor: default;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    }
+    .product-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      border-color: #ff3b1f;
+      box-shadow: 0 16px 40px rgba(180, 10, 20, 0.5), 0 0 30px rgba(255, 30, 10, 0.1);
+      background: #1c0a0a;
+    }
+    .product-badge {
+      align-self: flex-start;
+      background: #b10f1a;
+      padding: 0.15rem 1rem;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.5px;
+      border: 1px solid rgba(255,255,255,0.15);
+      margin-bottom: 0.6rem;
+      box-shadow: 0 0 14px rgba(200, 20, 20, 0.3);
+    }
+    .product-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #f0e6e0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 0.3rem;
+    }
+    .product-title i { color: #ff3b1f; font-size: 1.1rem; text-shadow: 0 0 12px #b10f1a; }
+    .product-desc {
+      font-size: 0.85rem;
+      color: #b8a8a0;
+      line-height: 1.7;
+      margin: 0.2rem 0 0.6rem;
+      flex: 1;
+      border-right: 2px solid rgba(200, 40, 40, 0.2);
+      padding-right: 10px;
+    }
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.6rem;
+      border-top: 1px solid rgba(200, 40, 40, 0.25);
+      padding-top: 0.7rem;
+    }
+    .product-price {
+      background: rgba(0,0,0,0.4);
+      padding: 0.2rem 1rem;
+      border-radius: 60px;
+      font-family: monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #e63b3b;
+      border: 1px solid rgba(200, 40, 40, 0.3);
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 12px rgba(180, 10, 20, 0.2);
+    }
+    .buy-btn {
+      background: #b10f1a;
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 0.25rem 1.1rem;
+      border-radius: 60px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background .2s, transform .2s, box-shadow .2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Vazirmatn', sans-serif;
+      box-shadow: 0 0 16px rgba(200, 20, 20, 0.2);
+    }
+    .buy-btn i { color: white; font-size: 0.8rem; }
+    .buy-btn:hover { background: #ff3b1f; transform: scale(1.06); box-shadow: 0 0 30px #ff3b1f; }
+
+    /* ===== PAYMENT MODAL ===== */
+    .payment-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(5, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 24px;
+    }
+    .payment-overlay.open { display: flex; }
+    .payment-box {
+      background: linear-gradient(160deg, #1c0a0a, #0b0404);
+      border: 2px solid rgba(200, 40, 40, 0.6);
+      border-radius: 24px;
+      padding: 36px 28px;
+      max-width: 480px;
+      width: 100%;
+      position: relative;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.9), 0 0 60px rgba(180, 10, 20, 0.3);
+      animation: modalPop .35s ease;
+      text-align: center;
+    }
+    @keyframes modalPop {
+      0% { transform: scale(0.9) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .payment-box .payment-close {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      background: transparent;
+      border: none;
+      color: #b8a8a0;
+      font-size: 22px;
+      cursor: pointer;
+      transition: color .2s, transform .2s;
+    }
+    .payment-box .payment-close:hover { color: #ff3b1f; transform: rotate(90deg); }
+    .payment-box .payment-icon {
+      font-size: 40px;
+      color: #e63b3b;
+      margin-bottom: 10px;
+      text-shadow: 0 0 30px #b10f1a;
+    }
+    .payment-box h2 {
+      font-size: 22px;
+      font-weight: 900;
+      color: #f0e6e0;
+      margin-bottom: 4px;
+    }
+    .payment-box .payment-sub {
+      color: #ff3b1f;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+    .payment-box .payment-price {
+      background: rgba(0,0,0,0.5);
+      padding: 8px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(200, 40, 40, 0.3);
+      display: inline-block;
+      font-size: 24px;
+      font-weight: 900;
+      color: #e63b3b;
+      font-family: monospace;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+      box-shadow: 0 0 24px rgba(180, 10, 20, 0.15);
+    }
+    .payment-box .card-info {
+      background: #110606;
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid rgba(200, 40, 40, 0.2);
+      margin-bottom: 16px;
+    }
+    .payment-box .card-info .label {
+      font-size: 12px;
+      color: #b8a8a0;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .payment-box .card-info .number {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 18px;
+      color: #ff3b1f;
+      letter-spacing: 2px;
+      direction: ltr;
+      text-shadow: 0 0 16px rgba(255, 30, 10, 0.2);
+      word-break: keep-all;
+      white-space: nowrap;
+    }
+    .payment-box .card-info .owner {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f0e6e0;
+      margin-top: 6px;
+    }
+    .payment-box .payment-note {
+      background: rgba(200, 30, 30, 0.08);
+      border-radius: 12px;
+      padding: 12px 14px;
+      border-right: 3px solid #e63b3b;
+      color: #c0b0a8;
+      font-size: 13.5px;
+      line-height: 1.8;
+      text-align: right;
+      margin-top: 6px;
+    }
+    .payment-box .payment-note strong {
+      color: #ff3b1f;
+    }
+    .payment-box .btn-copy-card {
+      background: #b10f1a;
+      border: none;
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background .2s, transform .2s, box-shadow .2s;
+      box-shadow: 0 0 16px rgba(200, 20, 20, 0.15);
+      font-family: 'Vazirmatn', sans-serif;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .payment-box .btn-copy-card:hover { background: #ff3b1f; transform: scale(1.04); box-shadow: 0 0 24px #ff3b1f; }
+    .payment-box .btn-rubika-pay {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #b10f1a, #ff3b1f);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      text-decoration: none;
+      margin-top: 14px;
+      box-shadow: 0 8px 24px rgba(180, 10, 20, 0.4);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .payment-box .btn-rubika-pay:hover { transform: translateY(-3px); box-shadow: 0 12px 36px rgba(255, 50, 20, 0.5); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      padding: 40px 6vw 50px;
+      text-align: center;
+      border-top: 1px solid rgba(200, 40, 40, 0.3);
+      color: #b8a8a0;
+      font-size: 13px;
+    }
+    footer .pixel { font-size: 11px; color: #e63b3b; display: block; margin-bottom: 10px; text-shadow: 0 0 10px #b10f1a; }
+
+    /* ===== REVEAL ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px) scale(0.96);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .product-card.reveal:nth-child(1) { transition-delay: .05s; }
+    .product-card.reveal:nth-child(2) { transition-delay: .1s; }
+    .product-card.reveal:nth-child(3) { transition-delay: .15s; }
+    .product-card.reveal:nth-child(4) { transition-delay: .2s; }
+    .product-card.reveal:nth-child(5) { transition-delay: .25s; }
+    .product-card.reveal:nth-child(6) { transition-delay: .3s; }
+    .product-card.reveal:nth-child(7) { transition-delay: .35s; }
+    .product-card.reveal:nth-child(8) { transition-delay: .4s; }
+    .product-card.reveal:nth-child(9) { transition-delay: .45s; }
+    .product-card.reveal:nth-child(10) { transition-delay: .5s; }
+    .product-card.reveal:nth-child(11) { transition-delay: .55s; }
+    .product-card.reveal:nth-child(12) { transition-delay: .6s; }
+
+    .ip-box .value {
+      animation: glowPulse 2.8s infinite alternate;
+    }
+    @keyframes glowPulse {
+      0% { text-shadow: 0 0 4px #b10f1a; }
+      100% { text-shadow: 0 0 20px #ff3b1f, 0 0 40px #b10f1a; }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 640px) {
+      header nav { display: none; }
+      .ip-box { flex-direction: column; align-items: stretch; }
+      .ip-box .value { text-align: center; }
+      .payment-box { padding: 24px 14px; }
+      .payment-box .card-info .number { font-size: 15px; letter-spacing: 1px; }
+      .logo-circle { width: 40px; height: 40px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ember, .scroll-hint, .reveal, .payment-box { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== EMBERS ===== -->
+<div id="embers"></div>
+<div class="noise-line"></div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="logo">
+    <!-- ===== LOGO CIRCLE ===== -->
+    <div class="logo-circle" id="logoCircle">
+      <!-- Fallback icon (shown if image fails) -->
+      <i class="fas fa-store-alt fallback-icon"></i>
+      <!-- Real logo image (hidden by default, shown when loaded) -->
+      <img src="https://cdn.imgurl.ir/uploads/p11288_b53ede1a-41eb-4bf2-88b3-a69f09923b11.jpg" alt="لوگو" id="logoImg" style="display:none;" onerror="this.style.display='none'; document.querySelector('.logo-circle .fallback-icon').style.display='block';">
+    </div>
+    <div class="logo-text">
+      <span class="pixel">🔥 TRANSFER SHOP</span>
+      <span class="sub">فروشگاه ماینکرفت</span>
+    </div>
+  </div>
+  <nav>
+    <a href="#products">محصولات</a>
+    <a href="https://rubika.ir/@Prhamparham" target="_blank" rel="noopener">روبیکا</a>
+  </nav>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <p class="eyebrow pixel">🎯 خرید کیپ · اکانت · فونیکس</p>
+  <h1>TRANSFER <span>SHOP</span></h1>
+  <p class="tagline">فروشگاه تخصصی ماینکرفت — کیپ‌های نایاب، اکانت‌های اورجینال و کلاینت فونیکس با بهترین قیمت‌ها</p>
+
+  <div class="ip-box">
+    <span class="label">🛒</span>
+    <span class="value" id="ipVal">@Prhamparham</span>
+    <button onclick="copyText('@Prhamparham', this)">کپی آیدی</button>
+  </div>
+
+  <div class="cta-row">
+    <a href="#products" class="btn-primary">مشاهده محصولات</a>
+    <a href="https://rubika.ir/@Prhamparham" target="_blank" rel="noopener" class="btn-secondary">ورود به روبیکا</a>
+    <a href="https://rubika.ir/@Prhamparham" target="_blank" rel="noopener" class="rubika-btn">
+      <i class="fab fa-telegram-plane"></i> کانال روبیکا
+    </a>
+  </div>
+
+  <div class="scroll-hint">
+    <span>اسکرول کن</span>
+    <div class="bar"></div>
+  </div>
+</section>
+
+<!-- ===== PRODUCTS ===== -->
+<section id="products">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <p class="eyebrow">🎮 لیست محصولات</p>
+      <h2>کیپ‌ها · اکانت ماینکرافت · فونیکس</h2>
+      <p>همه محصولات با توضیحات کامل و قیمت شفاف — برای خرید کلیک کن و وارد روبیکا شو</p>
+    </div>
+
+    <div class="product-grid">
+
+      <!-- ===== کیپ‌ها ===== -->
+      <div class="product-card reveal" onclick="openPaymentModal('کیپ منس', '۱۷۹ تومان')">
+        <div class="product-badge">کیپ</div>
+        <div class="product-title"><i class="fas fa-crown"></i> کیپ منس</div>
+        <div class="product-desc">کیپ ویژه با طراحی منحصربه‌فرد، مناسب برای سرورهای ماینکرفت</div>
+        <div class="product-meta">
+          <span class="product-price">۱۷۹ تومان</span>
+          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('کیپ منس', '۱۷۹ تومان')"><i class="fas fa-shopping-cart"></i> خرید</button>
+        </div>
+      </div>
+
+      <div class="product-card reveal" onclick="openPaymentModal('کیپ هوم', '۸۹ تومان')">
+        <div class="product-badge">کیپ</div>
+        <div class="product-title"><i class="fas fa-home"></i> کیپ هوم</div>
+        <div class="product-desc">کیپ با تم خانه و طبیعت، ایده‌آل برای بیلدرها و کاوشگران</div>
+        <div class="product-meta">
+          <span class="product-price">۸۹ تومان</span>
+          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('کیپ هوم', '۸۹ تومان')"><i class="fas fa-shopping-cart"></i> خرید</button>
+        </div>
+      </div>
+
+      <div class="product-card reveal" onclick="openPaymentModal('کیپ بیلدر', '۵۹ تومان')">
+        <div class="product-badge">کیپ</div>
+        <div class="product-title"><i class="fas fa-hard-hat"></i> کیپ بیلدر</div>
+        <div class="product-desc">کیپ مخصوص سازندگان، با رنگ‌های زنده و الگوی خاص</div>
+        <div class="product-meta">
+          <span class="product-price">۵۹ تومان</span>
+          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('کیپ بیلدر', '۵۹ تومان')"><i class="fas fa-shopping-cart"></i> خرید</button>
+        </div>
+      </div>
+
+      <div class="product-card reveal" onclick="openPaymentModal('کیپ اوپتیفاین', '۲۰ تومان')">
+        <div class="product-badge">کیپ</div>
+        <div class="product-title"><i class="fas fa-eye"></i> کیپ اوپتیفاین</div>
+        <div class="product-desc">کیپ با افکت نوری و شفافیت بالا، برای نمایش بهتر در بازی</div>
+        <div class="product-meta">
+          <span class="product-price">۲۰ تومان</span>
+          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('کیپ اوپتیفاین', '۲۰ تومان')"><i class="fas fa-shopping-cart"></i> خرید</button>
+        </div>
+      </div>
+
+      <div class="product-card reveal" onclick="openPaymentModal('اکسپرنسیس', '۶ میلیون')">
+        <div class="product-badge">کیپ</div>
+        <div class="product-title"><i class="fas fa-flask"></i> اکسپرنسیس</div>
+        <div class="product-desc">بسته تجربه و سطح‌آپ سریع، مناسب برای پیشرفت در سرور</div>
+        <div class="product-meta">
+          <span class="product-price">۶ میلیون</span>
+          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('اکسپرنسیس', '۶ میلیون')"><i class="fas fa-shopping-cart"></i> خرید</button>
+        </div>
+      </div>
+
+      <div class="product-card reveal" onclick="openPaymentModal('پرپل هارت', '۱.۴ میلیون')">
+        <div class="product-badge">کیپ</div>
+        <div class="product-title"><i class="fas fa-heart"></i> پرپل هارت</div>
+        <div class="product-desc">کیپ بنفش با قلب‌های درخشان، نماد عشق و قدرت</div>
+        <div class="product-meta">
+          <span class="product-price">۱.۴ میلیون</span>
+          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('پرپل هارت', '۱.۴ میلیون')"><i class="fas fa-shopping-cart"></i> خرید</button>
+        </div>
+      </div>
+
+      <div class="product-card reveal" onclick="openPaymentModal('کیپ کاپر', '۶۹ تومان')">
+        <div class="product-badge">کیپ</div>
+        <div class="product-title"><i class="fas fa-copper"></i> کیپ کاپر</div>
+        <div class="product-desc">کیپ با تم مسی و المان‌های صنعتی، خاص و کمیاب</div>
+        <div class="product-meta">
+          <span class="product-price">۶۹ تومان</span>
+          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('کیپ کاپر', '۶۹ تومان')"><i class="fas fa-shopping-cart"></i> خرید</button>
+        </div>
+      </div>
+
+      <!-- ===== اکانت ماینکرافت ===== -->
+      <div class="product-card reveal" onclick="openPaymentModal('اکانت پریمیوم', '۲۵۰ تومان')">
+        <div class="product-badge">اکانت</div>
+        <div class="product-title"><i class="fas fa-user-astronaut"></i> اکانت پریمیوم</div>
+        <div class="product-desc">اکانت اورجینال ماینکرافت با قابلیت تغییر نام و دسترسی کامل</div>
+        <div class="product-meta">
+          <span class="product-price">۲۵۰ تومان</span>
+          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('اکانت پریمیوم', '۲۵۰ تومان')"><i class="fas fa-shopping-cart"></i> خرید</button>
+        </div>
+      </div>
+
+      <div class="product-card reveal" onclick="openPaymentModal('اکانت ماین‌رافت', '۱۸۰ تومان')">
+        <div class="product-badge">اکانت</div>
+        <div class="product-title"><i class="fas fa-user-ninja"></i> اکانت ماین‌رافت</div>
+        <div class="product-desc">اکانت با اسکین نینجا و موجودی کامل، مناسب برای ماجراجویی</div>
+        <div class="product-meta">
+          <span class="product-price">۱۸۰ تومان</span>
+          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('اکانت ماین‌رافت', '۱۸۰ تومان')"><i class="fas fa-shopping-cart"></i> خرید</button>
+        </div>
+      </div>
+
+      <div class="product-card reveal" onclick="openPaymentModal('اکانت ماین‌رافت', '۲۲۰ تومان')">
+        <div class="product-badge">اکانت</div>
+        <div class="product-title"><i class="fas fa-dragon"></i> اکانت ماین‌رافت</div>
+        <div class="product-desc">اکانت با آیتم‌های نایاب و اژدها، برای کاربران حرفه‌ای</div>
+        <div class="product-meta">
+          <span class="product-price">۲۲۰ تومان</span>
+          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('اکانت ماین‌رافت', '۲۲۰ تومان')"><i class="fas fa-shopping-cart"></i> خرید</button>
+        </div>
+      </div>
+
+      <!-- ===== اکانت فونیکس ===== -->
+      <div class="product-card reveal" onclick="openPaymentModal('فونیکس کلاینت', '۳۱۰ تومان')">
+        <div class="product-badge">فونیکس</div>
+        <div class="product-title"><i class="fas fa-fighter-jet"></i> فونیکس کلاینت</div>
+        <div class="product-desc">کلاینت اختصاصی فونیکس با سرعت بالا و امکانات ویژه</div>
+        <div class="product-meta">
+          <span class="product-price">۳۱۰ تومان</span>
+          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('فونیکس کلاینت', '۳۱۰ تومان')"><i class="fas fa-shopping-cart"></i> خرید</button>
+        </div>
+      </div>
+
+      <div class="product-card reveal" onclick="openPaymentModal('فونیکس وای‌پی', '۴۵۰ تومان')">
+        <div class="product-badge">فونیکس</div>
+        <div class="product-title"><i class="fas fa-crown"></i> فونیکس وای‌پی</div>
+        <div class="product-desc">نسخه ویژه فونیکس با دسترسی به سرورهای اختصاصی و پشتیبانی VIP</div>
+        <div class="product-meta">
+          <span class="product-price">۴۵۰ تومان</span>
+          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('فونیکس وای‌پی', '۴۵۰ تومان')"><i class="fas fa-shopping-cart"></i> خرید</button>
+        </div>
+      </div>
+
+      <div class="product-card reveal" onclick="openPaymentModal('فونیکس + ماین', '۵۴۰ تومان')">
+        <div class="product-badge">فونیکس</div>
+        <div class="product-title"><i class="fas fa-star"></i> فونیکس + ماین</div>
+        <div class="product-desc">بسته ترکیبی شامل اکانت فونیکس و ماینکرافت، با تخفیف ویژه</div>
+        <div class="product-meta">
+          <span class="product-price">۵۴۰ تومان</span>
+          <button class="buy-btn" onclick="event.stopPropagation(); openPaymentModal('فونیکس + ماین', '۵۴۰ تومان')"><i class="fas fa-shopping-cart"></i> خرید</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== INFO ===== -->
+<section id="info">
+  <div class="section-inner">
+    <div class="section-head reveal">
+      <p class="eyebrow">📌 راهنمای خرید</p>
+      <h2>چطور سفارش بدی؟</h2>
+      <p>سه مرحله ساده تا دریافت محصول</p>
+    </div>
+
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:20px;">
+      <div style="background:#140808; border:1px solid rgba(200,40,40,0.3); border-radius:14px; padding:24px; text-align:center; box-shadow:0 4px 20px rgba(0,0,0,0.4); transition: transform .2s;">
+        <div style="font-size:2.5rem; color:#e63b3b; margin-bottom:12px; text-shadow:0 0 20px #b10f1a;">1</div>
+        <h4 style="font-weight:800; color:#f0e6e0;">محصول رو انتخاب کن</h4>
+        <p style="color:#b8a8a0; font-size:13px; margin-top:6px;">از لیست محصولات، کیپ یا اکانت مورد نظرت رو انتخاب کن</p>
+      </div>
+      <div style="background:#140808; border:1px solid rgba(200,40,40,0.3); border-radius:14px; padding:24px; text-align:center; box-shadow:0 4px 20px rgba(0,0,0,0.4); transition: transform .2s;">
+        <div style="font-size:2.5rem; color:#e63b3b; margin-bottom:12px; text-shadow:0 0 20px #b10f1a;">2</div>
+        <h4 style="font-weight:800; color:#f0e6e0;">پرداخت کارت به کارت</h4>
+        <p style="color:#b8a8a0; font-size:13px; margin-top:6px;">مبلغ رو به شماره کارت زیر واریز کن</p>
+      </div>
+      <div style="background:#140808; border:1px solid rgba(200,40,40,0.3); border-radius:14px; padding:24px; text-align:center; box-shadow:0 4px 20px rgba(0,0,0,0.4); transition: transform .2s;">
+        <div style="font-size:2.5rem; color:#e63b3b; margin-bottom:12px; text-shadow:0 0 20px #b10f1a;">3</div>
+        <h4 style="font-weight:800; color:#f0e6e0;">ارسال رسید</h4>
+        <p style="color:#b8a8a0; font-size:13px; margin-top:6px;">رسید رو برای فروشنده بفرست تا محصول رو دریافت کنی</p>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:40px;">
+      <a href="https://rubika.ir/@Prhamparham" target="_blank" rel="noopener" class="btn-primary" style="display:inline-flex; align-items:center; gap:10px;">
+        <i class="fab fa-telegram-plane"></i> ورود به روبیکا
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAYMENT MODAL ===== -->
+<div class="payment-overlay" id="paymentModal" onclick="if(event.target===this) closePaymentModal()">
+  <div class="payment-box">
+    <button class="payment-close" onclick="closePaymentModal()">✕</button>
+    <div class="payment-icon"><i class="fas fa-credit-card"></i></div>
+    <h2>پرداخت کارت به کارت</h2>
+    <div class="payment-sub" id="paymentProductName">محصول: کیپ منس</div>
+
+    <div class="payment-price" id="paymentPriceDisplay">۱۷۹ تومان</div>
+
+    <div class="card-info">
+      <span class="label">💳 شماره کارت</span>
+      <div class="number" id="cardNumberDisplay">6219 8618 5296 6893</div>
+      <div class="owner">👤 پرهام شوشتری</div>
+    </div>
+
+    <button class="btn-copy-card" onclick="copyText('6219861852966893', this)">
+      <i class="fas fa-copy"></i> کپی شماره کارت
+    </button>
+
+    <div class="payment-note">
+      <strong>📤 ارسال رسید به فروشنده</strong><br>
+      بعد از واریز، رسید رو برای <strong>@Prhamparham</strong> در روبیکا بفرست.
+    </div>
+
+    <a href="https://rubika.ir/@Prhamparham" target="_blank" rel="noopener" class="btn-rubika-pay">
+      <i class="fab fa-telegram-plane"></i> ارسال رسید در روبیکا
+    </a>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <span class="pixel">🔥 TRANSFER SHOP</span>
+  فروشگاه تخصصی ماینکرفت — کیپ‌ها · اکانت‌ها · فونیکس
+  <br><br>
+  <a href="https://rubika.ir/@Prhamparham" target="_blank" rel="noopener" style="color:#e63b3b; text-decoration:none; font-weight:700; text-shadow:0 0 10px #b10f1a;">
+    <i class="fab fa-telegram-plane"></i> @Prhamparham
+  </a>
+</footer>
+
+<!-- ===== SCRIPT ===== -->
+<script>
+  // === LOGO: show image when loaded, hide fallback ===
+  const logoImg = document.getElementById('logoImg');
+  const fallbackIcon = document.querySelector('.logo-circle .fallback-icon');
+  
+  logoImg.onload = function() {
+    this.style.display = 'block';
+    fallbackIcon.style.display = 'none';
+  };
+  // If image is already cached and loaded
+  if (logoImg.complete && logoImg.naturalWidth > 0) {
+    logoImg.style.display = 'block';
+    fallbackIcon.style.display = 'none';
+  }
+
+  // === EMBER PARTICLES ===
+  const container = document.getElementById('embers');
+  const count = window.innerWidth < 640 ? 20 : 36;
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'ember';
+    const size = 2 + Math.random() * 6;
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+    el.style.animationDuration = (5 + Math.random() * 10) + 's';
+    el.style.animationDelay = (Math.random() * 12) + 's';
+    container.appendChild(el);
+  }
+
+  // === SCROLL REVEAL ===
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // === PAYMENT MODAL ===
+  function openPaymentModal(productName, price) {
+    document.getElementById('paymentProductName').textContent = 'محصول: ' + productName;
+    document.getElementById('paymentPriceDisplay').textContent = price;
+    document.getElementById('paymentModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePaymentModal() {
+    document.getElementById('paymentModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePaymentModal(); });
+
+  function copyText(text, btn) {
+    navigator.clipboard.writeText(text).then(() => {
+      const original = btn.textContent;
+      btn.textContent = 'کپی شد ✓';
+      setTimeout(() => { btn.textContent = original; }, 1600);
+    });
+  }
+</script>
+
+</body>
+</html>
